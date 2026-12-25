@@ -43,4 +43,4 @@ Facts in the Fermi and calibration questions are approximate (mostly 2023-2024 p
 
 ## License
 
-MIT
+MIT © 2026 Sahith Kesina
