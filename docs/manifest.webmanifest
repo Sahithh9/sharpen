@@ -1,0 +1,14 @@
+{
+  "name": "Sharpen - business judgment reps",
+  "short_name": "Sharpen",
+  "description": "Short reps for business judgment: mental math, case math, structuring, Fermi estimates, calibration, answer-first.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#151922",
+  "theme_color": "#151922",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
