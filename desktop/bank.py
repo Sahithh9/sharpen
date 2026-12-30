@@ -278,6 +278,41 @@ STRUCTURE = [
   "• Costs: electricity (demand charges!), maintenance, site lease\n"
   "• Capex: chargers, grid connection, minus incentives\n"
   "Key driver: utilization - EV adoption near the site."),
+ ("S47", "Strategy", "Your team proposes 'growing market share 20% with better AI'. What is missing (Rumelt)?",
+  "Good Strategy Kernel (Good Strategy Bad Strategy):\n"
+  "1. Diagnosis: what exact obstacle is blocking profit or growth?\n"
+  "2. Guiding Policy: what specific approach overcomes that obstacle (and what do we say NO to)?\n"
+  "3. Coherent Actions: coordinated moves (pricing, ops, hiring) reinforcing each other\n"
+  "Bad strategy = fluff + wishful targets without naming the crux."),
+ ("S48", "Diagnosis", "A dominant retail brand keeps growing revenue while cash reserves fall. Structure Decline (Collins).",
+  "5 Stages of Decline (How The Mighty Fall):\n"
+  "• Stage 1 Hubris: attributing success to greatness instead of the flywheel\n"
+  "• Stage 2 Undisciplined pursuit of more: expanding outside core economics\n"
+  "• Stage 3 Denial of risk: explaining away bad cohort/unit numbers\n"
+  "• Check: ROIC vs cost of capital, same-store/cohort economics, debt maturity."),
+ ("S49", "Persuasion", "How should an enterprise sales team raise renewal + upsell without discounting (Cialdini)?",
+  "6 Levers of Influence:\n"
+  "1. Reciprocity: deliver an unasked diagnostic/ROI audit before asking for renewal\n"
+  "2. Commitment & consistency: lock small operational milestones & Champion notes early\n"
+  "3. Social proof: peer case studies from the exact same industry/size\n"
+  "4. Authority + Liking + Scarcity: benchmark data + clear cutoff for onboarding slots."),
+ ("S50", "Macro & Empire", "A country has rising debt/GDP, widening wealth gap, and currency strain. Diagnose it (Dalio).",
+  "Big Cycle Pillars (Changing World Order):\n"
+  "• Internal order: debt/productivity balance, wealth/values gap, institutional trust\n"
+  "• External order: trade competitiveness, military/tech lead, reserve currency status\n"
+  "• Policy fork: print money (currency debasement / inflation) vs austerity (deflation)\n"
+  "Track: real interest rates, FX reserves, productivity vs debt service."),
+ ("S51", "Decision Hygiene", "Six interviewers rate the same candidate wildly differently. Fix the process (Kahneman Noise).",
+  "Noise Audit & Decision Hygiene:\n"
+  "• Decompose: split the job into 4-5 independent dimensions scored separately\n"
+  "• Independence: record written scores BEFORE group discussion (stop cascade bias)\n"
+  "• Anchors: define concrete 1-5 behavioral rubrics per dimension\n"
+  "Check variance across raters on identical scorecards."),
+ ("S52", "Governance", "How do billion-dollar fraud/accounting failures go undetected for years (Enron)?",
+  "• Incentives: comp tied to short-term stock price or MTM (mark-to-market) booked day 1\n"
+  "• Governance: weak board/audit independence, conflicted auditors earning consulting fees\n"
+  "• Complexity shield: SPVs / off-balance-sheet debt hiding cash flow divergence\n"
+  "Smoke alarm: net income growing while operating cash flow lags or turns negative."),
 ]
 
 # --------------------------------------------------------------------------- FERMI
@@ -363,6 +398,13 @@ CALIB = [
  ("C43", "Distance New York to Los Angeles (straight line)", 2450, "miles"),
  ("C44", "Number of countries in the European Union (2024)", 27, "countries"),
  ("C45", "Year the S&P 500 index was launched (500-stock version)", 1957, "year"),
+ ("C46", "Year US Federal Reserve System was created (Owen-Glass Act)", 1913, "year"),
+ ("C47", "Year Bretton Woods gold-dollar peg ended (Nixon shock)", 1971, "year"),
+ ("C48", "Enron peak market capitalization before 2001 collapse", 60, "$ billion"),
+ ("C49", "Duration of World War I in years", 4.3, "years"),
+ ("C50", "Year the Roman Republic effectively ended (Augustus becomes princeps)", -27, "year BCE (negative)"),
+ ("C51", "Peak US inflation CPI YoY in June 2022", 9.1, "%"),
+ ("C52", "Year Edward Bernays published 'Propaganda'", 1928, "year"),
 ]
 
 # --------------------------------------------------------------------------- ANSWER FIRST
@@ -397,6 +439,154 @@ ANSWER = [
  ("A28", "Your manager: Is the forecast good enough to plan next quarter's buy?"),
  ("A29", "Client: Should we enter the pet food market?"),
  ("A30", "CEO: What is the single biggest risk to our business next year?"),
+ ("A31", "Founder: Using Munger's inversion, how could we guarantee this product fails in 12 months?"),
+ ("A32", "VP Sales: What is our single diagnostic crux before launching an enterprise push (Rumelt)?"),
+ ("A33", "Vendor negotiation: They want +12% price increase. Open with Voss's tactical empathy."),
+ ("A34", "CEO: Our cash flow lags reported profit for three straight quarters. Flag the red line."),
+ ("A35", "Committee: How do we prevent groupthink before approving a $20M acquisition (Kahneman Noise)?"),
+ ("A36", "Board: Separate moral outrage from dollar ROI on automating 30% of warehouse ops."),
+]
+
+# --------------------------------------------------------------------------- BOOK MODELS (8 PILLARS)
+# (id, pillar, book, lesson, prompt, reference)
+BOOKS = [
+ ("B01", "1 Philosophy & Strategy", "Poor Charlie's Almanack — C. Munger",
+  "• Mental-model latticework: solve problems across economics, psychology, incentives, and engineering—avoid 'man with a hammer' syndrome.\n"
+  "• Inversion: instead of only asking how to succeed, list every sure way to ruin the plan and eliminate them.\n"
+  "• Lollapalooza effects: when 3–4 psychological biases or incentives point the same way, outcomes turn extreme.",
+  "Apply inversion + incentive check to an AI or supply-chain initiative you are considering: what destroys it fastest?",
+  "1. Name 2 failure modes via inversion (e.g., dirty SKU data, misaligned buyer incentives).\n"
+  "2. Check 'show me the incentive, I will show you the outcome' across sales, ops, and finance.\n"
+  "3. Design a guardrail around the top Lollapalooza bias (overconfidence + social proof)."),
+ ("B02", "1 Philosophy & Strategy", "Good Strategy Bad Strategy — R. Rumelt",
+  "• Bad strategy mistakes fluff, wishful financial goals, and buzzwords for strategy.\n"
+  "• Good strategy has 3 parts (Kernel): Diagnosis (name the true obstacle), Guiding Policy (overall approach), Coherent Actions.\n"
+  "• Proximate objectives + leverage: concentrate scarce resources on the single pivot point where effort multiplies.",
+  "Rewrite a vague goal ('Double EBITDA with AI') into Rumelt's 3-part Kernel for an inventory business.",
+  "Diagnosis: working capital trapped in slow C-SKUs over 90-day overseas lead times.\n"
+  "Guiding Policy: shift buys to rolling 4-week probabilistic replenishment on top 20% A-SKUs and liquidate deadstock.\n"
+  "Coherent Actions: SKU cutoff rules, supplier MOQ renegotiation, weekly S&OP freeze."),
+ ("B03", "1 Philosophy & Strategy", "Meditations — Marcus Aurelius",
+  "• Dichotomy of control: separate what depends cleanly on your judgment/action from external noise.\n"
+  "• Objective representation: strip dramatic adjectives off events and describe raw physical facts first.\n"
+  "• Obstacle as fuel: use setbacks as data for adaptation rather than emotional rumination.",
+  "A major supplier misses a vessel slot by 3 weeks before peak season. Frame your response in Stoic operational terms.",
+  "External event (out of control now): shipment missed cutoff.\n"
+  "Objective response (in control): quantify safety-stock burn days, air-freight top 15% revenue SKUs, notify key accounts early, tighten lead-time buffer next PO."),
+ ("B04", "2 Persuasion & Influence", "Influence — R. Cialdini",
+  "• Six core triggers: Reciprocity, Commitment/Consistency, Social Proof, Authority, Liking, Scarcity (plus Unity).\n"
+  "• People decide via fast cognitive shortcuts before rationalizing with spreadsheets.\n"
+  "• Ethical leverage: stack Reciprocity (give genuine value first) + Social Proof from true peers.",
+  "Design a 3-step cold pitch to a DTC COO for an open-to-buy/forecasting audit using 3 Cialdini triggers.",
+  "1. Reciprocity: send a free 1-page stockout & cash-lock diagnostic on their public SKU lineup.\n"
+  "2. Authority + Social Proof: cite exact verified metrics (<15% WMAPE, $150K cash freed at similar $50M brand).\n"
+  "3. Commitment: ask for a tiny 15-minute data review, not a full annual contract."),
+ ("B05", "2 Persuasion & Influence", "Never Split the Difference — C. Voss",
+  "• Tactical empathy & labeling ('It seems like...', 'It sounds like...') defuses defensiveness faster than logic.\n"
+  "• Mirroring (repeating the last 1–3 words) pulls hidden constraints out of the counterparty.\n"
+  "• Calibrated 'How/What' questions ('How am I supposed to do that?') force the other side to solve your constraint.",
+  "A vendor demands a 10% price hike with a 4-week payment term. Write a 2-sentence Voss response.",
+  "'It sounds like raw material costs are squeezing your factory margins right now, and you want certainty on cash timing. How can we keep unit cost flat if we commit to predictable quarterly volume instead?'"),
+ ("B06", "3 Neuroscience & Decision-Making", "Behave — R. Sapolsky",
+  "• Behavior flows from multi-scale causes: seconds before (amygdala vs prefrontal cortex), hours (cortisol/hunger/fatigue), years (incentives/culture).\n"
+  "• Stress & sleep debt shrink prefrontal executive control, pushing people toward reactive, short-term choices.\n"
+  "• High-stakes decisions need physiological calm and cognitive distance before pulling the trigger.",
+  "Notice two biological factors that degrade trading or executive judgment—and name a procedural rule to counter them.",
+  "Acute stress/cortisol spikes & sleep deprivation shift activity from prefrontal analysis to threat reactivity.\n"
+  "Rule: enforce pre-market position checklists, hard stop limits, and zero impulsive trades when tired or upset."),
+ ("B07", "3 Neuroscience & Decision-Making", "Noise — D. Kahneman et al.",
+  "• Bias = average error in one direction; Noise = unwanted scatter across judges or days on the SAME facts.\n"
+  "• Two cures: Decision Hygiene—split complex judgments into independent sub-scores and score silently before discussing.\n"
+  "• Structured formulas / checklists beat pure intuition whenever base rates and repeatable variables exist.",
+  "How would you reduce 'noise' in weekly inventory purchase-order approvals across 3 planners?",
+  "1. Compute an explicit baseline statistical forecast (SARIMAX / reorder point) independently first.\n"
+  "2. Break human overrides into scored criteria (promo lift, seasonality, vendor risk) logged before S&OP debate.\n"
+  "3. Audit forecast accuracy (WMAPE) monthly per planner vs baseline."),
+ ("B08", "3 Neuroscience & Decision-Making", "Thinking in Bets — A. Duke",
+  "• Resulting: judging decision quality solely by the outcome confuses skill with luck.\n"
+  "• Life/markets are poker, not chess: hidden information + variance mean a great bet can still lose 30% of the time.\n"
+  "• Pre-mortems & truthseeking pods expose blind spots before capital is risked.",
+  "Give one example of 'resulting' in trading or business—and how to audit the decision process instead.",
+  "Example: holding an oversized stock without a stop that happens to rally—good outcome, awful process.\n"
+  "Audit: check position size vs max 2% risk, R:R thesis, and pre-entry invalidation trigger regardless of P&L."),
+ ("B09", "4 Finance & Banking", "The Ascent of Money — N. Ferguson",
+  "• Credit & fractional-reserve banking multiply money through trust and maturity transformation (short deposits, long loans).\n"
+  "• Bond markets discipline sovereigns via yields; bubbles form when easy credit meets 'this time is different' euphoria.\n"
+  "• Risk can be transferred via derivatives/insurance, never erased globally.",
+  "Explain why bond yields rising sharply hits long-duration growth stocks and over-leveraged firms first.",
+  "Higher risk-free yields raise the discount rate (DCF) on distant cash flows, compressing P/E multiples—and raise refinancing costs for firms rolling floating or maturing debt."),
+ ("B10", "4 Finance & Banking", "Lords of Finance — L. Ahamed",
+  "• Central banks balance liquidity vs inflation; rigid pegs (like the 1920s Gold Standard) export deflation across nations.\n"
+  "• Bank runs turn illiquidity into insolvency when central banks tighten too late or withhold lender-of-last-resort cash.\n"
+  "• Currency regimes shape trade imbalances and geopolitical shocks.",
+  "Contrast an inflexible monetary peg with modern central-bank lender-of-last-resort policy during a panic.",
+  "Rigid pegs force domestic wage/credit deflation to restore reserves (deepening recessions, as in 1929–33).\n"
+  "Modern liquidity backstops stop bank runs early—at the cost of future inflation and moral hazard."),
+ ("B11", "5 Propaganda & Manipulation", "Propaganda — E. Bernays",
+  "• Public consent is engineered via symbols, third-party 'independent' authorities, and appealing to unspoken group desires.\n"
+  "• Facts alone rarely move crowds; framing the story around identity and trusted spokespeople drives action.\n"
+  "• Spot the hidden sponsor: ask who funds the expert, survey, or viral narrative.",
+  "Dissect a typical 'viral industry trend' article in business media using Bernays' lens.",
+  "Check: (1) what emotional desire/fear is targeted, (2) whether 'independent studies' trace back to PR/vendor funding, and (3) what action/purchase the framing nudges."),
+ ("B12", "5 Propaganda & Manipulation", "The True Believer — E. Hoffer",
+  "• Mass movements attract the frustrated seeking identity transformation, certainty, and a unifying enemy—not merely the poorest.\n"
+  "• Fanaticism substitutes group dogma for personal responsibility; practical men build institutions, fanatics ignite causes.\n"
+  "• Useful counter-check in investing/hiring: beware cult-like narratives that treat critical questions as heresy.",
+  "How does a founder or investor recognize when a product narrative has crossed from strong vision into dogma?",
+  "Warning signs: dissenting unit-economics questions are dismissed emotionally, failures are blamed on outsiders, and followers repeat slogans rather than cohort metrics."),
+ ("B13", "6 History & Empire Cycles", "Changing World Order — R. Dalio",
+  "• Empires rise and fall in ~250-year Big Cycles driven by education, productivity, debt, wealth gaps, and reserve currency power.\n"
+  "• Late-cycle symptoms: huge debt + money printing, internal political polarization, and rising external great-power rivalry.\n"
+  "• Reserve currencies outlast economic dominance briefly—then erode via debt monetization and geopolitical diversification.",
+  "List 3 measurable indicators Dalio tracks to spot when a leading power enters Stage 5/6 late decline.",
+  "1. Debt/GDP + debt monetization (central bank buying sovereign bonds at negative real rates).\n"
+  "2. Internal wealth/opportunity gap & political gridlock.\n"
+  "3. Declining share of global trade/education output vs rising rival."),
+ ("B14", "6 History & Empire Cycles", "The Storm Before the Storm — M. Duncan",
+  "• Rome's Republic broke decades before Caesar: rising inequality, elite norm-breaking (Gracchi era), and privatized armies.\n"
+  "• Once institutional norms become weapons for short-term wins, both sides escalate until rules collapse.\n"
+  "• Structural stress (war/conquest windfalls flowing to elites while citizens lose land) fuels populist disruption.",
+  "Extract one durable governance lesson from late Republican Rome for boards and organizations.",
+  "Short-term rule-bending to defeat a rival destroys long-term institutional trust; once norms break, force and power politics replace governance."),
+ ("B15", "6 History & Empire Cycles", "The Guns of August — B. Tuchman",
+  "• Rigid mobilization timetables (Schlieffen Plan) and 'cult of the offensive' locked Europe into WWI once crises started.\n"
+  "• Leaders ignored logistics, defensive firepower, and the adversary's actual reactions.\n"
+  "• Lesson: irreversible pre-committed plans without circuit breakers turn small shocks into systemic catastrophe.",
+  "Connect 'rigid pre-committed plans' in 1914 to modern supply-chain or portfolio risk management.",
+  "Locking annual inflexible POs or unhedged leverage assumes linear conditions; without stop-losses, staged buys, and contingency buffers, tail events force fatal cascades."),
+ ("B16", "6 History & Empire Cycles", "The Second World War — A. Beevor",
+  "• Industrial logistics, fuel supply, codebreaking, and alliance coordination decided WWII as much as battlefield tactics.\n"
+  "• Strategic overreach (invading on multiple fronts while assuming quick collapse) destroys even tactically strong forces.\n"
+  "• Adaptation under attrition favors the side that out-produces and preserves supply lines.",
+  "State the core operational lesson WWII logistics teaches about scaling a fast-growing business.",
+  "Tactics/sales never outrun broken supply lines: scaling headcount or demand faster than cash, capacity, and fulfillment resilience turns growth into overextension."),
+ ("B17", "7 Corporate Failure", "How The Mighty Fall — J. Collins",
+  "• 5 Stages: (1) Hubris born of success, (2) Undisciplined pursuit of more, (3) Denial of risk/peril, (4) Grasping for salvation, (5) Capitulation.\n"
+  "• Decline starts quietly INSIDE prosperity when leaders forget WHY the core flywheel actually worked.\n"
+  "• Catching Stage 2–3 early saves the firm before Stage 4 silver-bullet hires/M&A burn remaining cash.",
+  "Audit a high-growth brand showing early Stage 2/3 symptoms: name 3 quantitative metrics you check immediately.",
+  "1. Contribution margin & LTV/CAC trend on NEW cohorts vs early cohorts.\n"
+  "2. Return on Invested Capital (ROIC) on new expansions/SKUs.\n"
+  "3. Core team turnover + cash conversion cycle (DIO creep)."),
+ ("B18", "7 Corporate Failure", "The Smartest Guys in the Room — McLean & Elkind",
+  "• Mark-to-market accounting let Enron book 20 years of hypothetical energy profits upfront while cash burned.\n"
+  "• Off-balance-sheet SPVs hid debt backed by Enron's own inflated stock; short-term stock price became the god.\n"
+  "• When culture rewards cleverness over truth and silences skeptics, collapse waits only for liquidity shock.",
+  "What is the #1 accounting/cash-flow divergence check from Enron to run on any company?",
+  "Compare GAAP Net Income vs Operating Cash Flow (CFO) and Free Cash Flow over 8+ quarters—plus inspect off-balance-sheet guarantees and related-party entities."),
+ ("B19", "8 Unemotional Ethics", "Moral Tribes — J. Greene",
+  "• Two brain modes: fast tribal gut intuition ('us vs them', emotional rules) vs slower utilitarian reasoning (consequences for all).\n"
+  "• Gut instincts evolved for small tribes and often misfire in complex modern trade-offs.\n"
+  "• Objective decisions require 'deep pragmatism': step out of tribal outrage and compare measurable real-world outcomes.",
+  "Apply Greene's 'manual mode' (consequentialist analysis) to a layoff vs across-the-board pay-cut dilemma.",
+  "Evaluate measurable total harm & survival odds: runway added, survival probability of remaining 80% jobs, ability to fund fair severance, vs slow insolvency risking everyone."),
+ ("B20", "8 Unemotional Ethics", "Justice — M. Sandel",
+  "• Moral dilemmas clash across 3 frameworks: Utilitarianism (greatest good), Libertarianism (consent/rights), and Virtue/Fairness (desert & civic duty).\n"
+  "• Knowing WHICH framework an opponent argues from stops circular arguments immediately.\n"
+  "• In business policy/pricing (e.g., surge pricing), efficiency (utilitarian/market) collides with fairness/virtue norms.",
+  "Explain why emergency surge pricing creates public backlash—and name the two ethical frameworks clashing.",
+  "Market/utilitarian view: higher prices allocate scarce supply and incentivize more drivers/goods fast.\n"
+  "Fairness/virtue view: profiting from acute distress violates civic equity and breeds long-term brand/regulatory backlash."),
 ]
 ANSWER_CHECKLIST = (
     "Score yourself (0-3), 1 point each:\n"

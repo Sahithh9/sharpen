@@ -10,6 +10,7 @@ Short reps for business judgment. Two minutes at a time, it trains the six skill
 | 🔭 Fermi estimate | Size anything in 150 seconds |
 | 🎯 Calibration | Give 90% confidence ranges and learn whether you are overconfident |
 | 🗣 Answer first | Put the answer in sentence one (Pyramid Principle) |
+| 📚 Book models | Teachable mental models & active-recall drills across 8 pillars (20 books) |
 
 ## Windows: popups every 30 minutes
 
@@ -34,7 +35,7 @@ Questions live in `desktop/bank.py`. After editing, regenerate the web copy:
 
 ```
 cd desktop
-python -c "import json,bank;d={k:getattr(bank,k) for k in ['STRUCTURE','FERMI','CALIB','ANSWER','ANSWER_CHECKLIST','INDUSTRIES']};open('../docs/bank.js','w',encoding='utf-8').write('const BANK = '+json.dumps(d,ensure_ascii=False)+';\n')"
+python -c "import json,bank;d={k:getattr(bank,k) for k in ['STRUCTURE','FERMI','CALIB','ANSWER','ANSWER_CHECKLIST','INDUSTRIES','BOOKS']};open('../docs/bank.js','w',encoding='utf-8').write('const BANK = '+json.dumps(d,ensure_ascii=False)+';\n')"
 ```
 
 and bump `VERSION` in `docs/sw.js` so installed phones pick up the change.

@@ -3,7 +3,7 @@
 
 // ------------------------------------------------------------------ storage
 const KEY = "sharpen.v1";
-const LOGS = ["sprints", "items", "casemath", "structure", "fermi", "calibration", "answer"];
+const LOGS = ["sprints", "items", "casemath", "structure", "fermi", "calibration", "answer", "books"];
 let store = load();
 function load() {
   try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.logs) { LOGS.forEach(k => s.logs[k] ||= []); return s; } } catch (e) {}
@@ -63,12 +63,13 @@ const MODES = {
   zetamac:     { title: "⏱ Mental math", desc: "120 s arithmetic sprint", run: zetamac },
   casemath:    { title: "📊 Case math", desc: "5 business-math questions", run: casemath },
   structure:   { title: "🧭 Structure it", desc: "Break a problem into parts", run: structure },
+  books:       { title: "📚 Book models", desc: "Teachable lessons · 8 pillars", run: books },
   fermi:       { title: "🔭 Fermi estimate", desc: "Size anything in 150 s", run: fermi },
   calibration: { title: "🎯 Calibration", desc: "90% confidence ranges", run: calibration },
   answer:      { title: "🗣 Answer first", desc: "Answer in sentence one", run: answer },
 };
-const WEIGHTS = { zetamac: 40, structure: 25, casemath: 15, fermi: 6, calibration: 6, answer: 8 };
-const STACK = ["zetamac", "casemath", "fermi", "calibration", "structure", "answer"];
+const WEIGHTS = { zetamac: 36, structure: 22, casemath: 14, books: 10, fermi: 6, calibration: 6, answer: 6 };
+const STACK = ["zetamac", "casemath", "fermi", "calibration", "structure", "answer", "books"];
 let queue = [], total = 0;
 
 function start(list) { queue = list.slice(); total = list.length; nextInQueue(); }
@@ -402,6 +403,49 @@ function answer() {
   countdown(120, $("#timer"), finish);
 }
 
+// ------------------------------------------------------------------ 7. Book models (8 pillars, teach + active recall)
+function books(filterPillar = null) {
+  const all = BANK.BOOKS || [];
+  if (!filterPillar && total <= 1 && !queue.length) {
+    const pillars = [...new Set(all.map(b => b[1]))];
+    const seenIds = new Set(L("books").map(r => r.id));
+    app.innerHTML = `${backBar("📚 Book models")}
+      <p class="dim small">${all.length} teachable book briefs across ${pillars.length} pillars (${seenIds.size}/${all.length} studied).</p>
+      <button class="btn" id="nextBook">Next unstudied book (2 min)</button>
+      <h2>Study by pillar</h2>
+      <div class="grid">${pillars.map(p => {
+        const cnt = all.filter(b => b[1] === p).length;
+        const doneCnt = all.filter(b => b[1] === p && seenIds.has(b[0])).length;
+        return `<button class="tile" data-p="${esc(p)}"><b>${esc(p)}</b><span>${doneCnt}/${cnt} studied</span></button>`;
+      }).join("")}</div>`;
+    $("#quit").onclick = home;
+    $("#nextBook").onclick = () => books("ALL");
+    app.querySelectorAll(".tile").forEach(b => b.onclick = () => books(b.dataset.p));
+    return;
+  }
+
+  const pool = filterPillar && filterPillar !== "ALL" ? all.filter(b => b[1] === filterPillar) : all;
+  const [id, pillar, book, lesson, prompt, ref] = pickItems(pool, "books")[0], t0 = Date.now();
+  app.innerHTML = `${header("books")}<p class="dim small">${esc(pillar)} · <b>${esc(book)}</b></p>
+    <div class="ref" style="margin:8px 0">${esc(lesson)}</div>
+    <div class="prompt" style="font-size:17px">${esc(prompt)}</div>
+    <textarea id="resp" rows="5" placeholder="Apply the mental model in 1-3 sharp sentences before revealing the reference."></textarea>
+    <div class="spacer"></div><button class="btn" id="go">Reveal reference & score</button>`;
+  bindQuit();
+  let done = false;
+  const reveal = () => {
+    if (done) return; done = true; stopTimer();
+    const resp = $("#resp").value.trim(), secs = Math.round((Date.now() - t0) / 1000);
+    selfScore("books", `${book}: ${prompt}`, resp, `<div class="ref">${esc(ref)}</div>`,
+      ["Named the core mechanism accurately", "Applied it to a concrete decision or metric", "Included a guardrail, failure mode, or trade-off"],
+      (score) => { log("books", { id, pillar, book, prompt, response: resp, secs, score });
+        const last = L("books").slice(-10); return `${score}/3 · ${L("books").length} book reps logged (avg ${avg(last.map(r => r.score)).toFixed(1)})`; });
+  };
+  $("#go").onclick = reveal;
+  keyHandler = (e) => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { reveal(); return true; } };
+  countdown(120, $("#timer"), reveal);
+}
+
 // ------------------------------------------------------------------ home, progress, install
 function days() {
   const set = new Set(); LOGS.filter(k => k !== "items").forEach(k => L(k).forEach(r => set.add(new Date(r.ts).toLocaleDateString("en-CA"))));
@@ -437,7 +481,7 @@ function home() {
 }
 function backBar(title) { return `<div class="top"><span class="title">${title}</span><button class="x" id="quit">✕</button></div>`; }
 function progress() {
-  const sp = L("sprints").slice(-24), cm = L("casemath"), stc = L("structure").slice(-10), fe = L("fermi"), ca = L("calibration"), an = L("answer");
+  const sp = L("sprints").slice(-24), cm = L("casemath"), stc = L("structure").slice(-10), fe = L("fermi"), ca = L("calibration"), an = L("answer"), bk = L("books");
   const max = Math.max(1, ...sp.map(r => r.score));
   const by = {}; cm.slice(-200).forEach(r => (by[r.kind] ||= []).push(r.correct));
   const kinds = Object.entries(by).map(([k, v]) => [k, avg(v), v.length]).sort((a, b) => a[1] - b[1]);
@@ -455,6 +499,7 @@ function progress() {
       ${row("Fermi within 2× (target 70%)", fe.length ? pct(fe.filter(r => r.ratio <= 2).length / fe.length) : "-", fe.length ? fe.filter(r => r.ratio <= 2).length / fe.length >= 0.7 : undefined)}
       ${row("Calibration hit rate (target 90%)", ca.length ? pct(avg(ca.map(r => r.hit))) : "-", ca.length ? Math.abs(avg(ca.map(r => r.hit)) - 0.9) <= 0.05 : undefined)}
       ${row("Answer-first self-score (target 2.5)", an.length ? avg(an.slice(-10).map(r => r.score)).toFixed(1) : "-", an.length ? avg(an.slice(-10).map(r => r.score)) >= 2.5 : undefined)}
+      ${row(`Book models (${new Set(bk.map(r => r.id)).size}/${(BANK.BOOKS || []).length} studied)`, bk.length ? avg(bk.slice(-10).map(r => r.score)).toFixed(1) : "-", bk.length ? avg(bk.slice(-10).map(r => r.score)) >= 2.5 : undefined)}
     </div>
     ${kinds.length ? `<h2>Case math by type (weakest first)</h2><div class="card list">${kinds.map(([k, a, n]) => row(`${esc(k)} <span class="dim">(${n})</span>`, pct(a), a >= 0.8)).join("")}</div>` : ""}
     ${an.length ? `<h2>Recent answer-first replies (review weekly)</h2>${an.slice(-3).reverse().map(r => `<div class="card small"><b>${esc(r.prompt)}</b><p class="mono">${esc(r.response || "(blank)")}</p><span class="dim">${r.score}/3 · ${r.words} words</span></div>`).join("")}` : ""}

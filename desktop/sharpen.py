@@ -225,10 +225,10 @@ def zetamac():
 
 # ================================================================ v2 modes
 BG, FG, ACC, DIM, OK, BAD = "#1f2430", "#f2f2f2", "#7fc8ff", "#9aa3b2", "#a6e3a1", "#ff8a8a"
-LOGS = {m: HERE / f"{m}.csv" for m in ("casemath", "structure", "fermi", "calibration", "answer")}
-MODE_WEIGHTS = {"zetamac": 40, "structure": 25, "casemath": 15, "fermi": 6, "calibration": 6, "answer": 8}
+LOGS = {m: HERE / f"{m}.csv" for m in ("casemath", "structure", "fermi", "calibration", "answer", "books")}
+MODE_WEIGHTS = {"zetamac": 36, "structure": 22, "casemath": 14, "books": 10, "fermi": 6, "calibration": 6, "answer": 6}
 MODE_TITLES = {"structure": "🧭  Structure it", "casemath": "📊  Case math", "fermi": "🔭  Fermi estimate",
-               "calibration": "🎯  Calibration", "answer": "🗣  Answer first"}
+               "calibration": "🎯  Calibration", "answer": "🗣  Answer first", "books": "📚  Book models"}
 
 
 def now_iso():
@@ -595,9 +595,47 @@ def answer_mode():
     p.show(box)
 
 
+# ---------------------------------------------------------------- Book models (8 pillars)
+def books_mode():
+    bid, pillar, book, lesson, prompt, ref = pick(bank.BOOKS, "books")[0]
+    p = Popup("books", width=600)
+    p.prompt.config(text=f"{pillar} · {book}\n\n{lesson}\n\nAPPLY IT: {prompt}")
+    box = p.text(5); box.pack(fill="x")
+    p.info.config(text="Write your 1–3 sentence application · Ctrl+Enter = reveal reference · 90 s · Esc = skip")
+    t0 = time.time(); st = {"done": False}
+
+    def reveal(_=None):
+        if st["done"]:
+            return "break"
+        st["done"] = True; p.stop_timer()
+        resp = box.get("1.0", "end").strip()
+        secs = round(time.time() - t0)
+        box.config(state="disabled", height=min(7, max(3, resp.count("\n") + 2)))
+        p.info.config(text="REFERENCE\n" + ref + "\n\nScore yourself - press 0, 1, 2 or 3 (1 point each):\n"
+                      "  • Named the book's core mechanism accurately\n"
+                      "  • Applied it to a concrete decision or metric\n"
+                      "  • Identified the trade-off, failure mode, or guardrail", fg=FG)
+        p.reposition()
+        p.root.focus_force()
+
+        def done(score):
+            append(LOGS["books"], ["timestamp", "id", "pillar", "book", "prompt", "response", "seconds", "self_score"],
+                   [now_iso(), bid, pillar, book, prompt, resp, secs, score])
+            rows = read_log("books")[-10:]
+            avg = sum(int(r_["self_score"]) for r_ in rows) / len(rows)
+            p.status.config(text=f"{score}/3 · last {len(rows)} avg {avg:.1f}")
+            p.root.after(2500, p.close)
+        self_score(p, done)
+        return "break"
+
+    box.bind("<Control-Return>", reveal)
+    p.countdown(90, reveal)
+    p.show(box)
+
+
 # ---------------------------------------------------------------- scheduler
 MODES = {"zetamac": zetamac, "structure": structure_mode, "casemath": casemath_mode,
-         "fermi": fermi_mode, "calibration": calibration_mode, "answer": answer_mode}
+         "fermi": fermi_mode, "calibration": calibration_mode, "answer": answer_mode, "books": books_mode}
 
 
 def choose_mode():
